@@ -13,11 +13,11 @@ reset and real-time time-setting via switches.
 
 [![FPGA Digital Clock Demo 1](https://img.youtube.com/vi/eIKizxVvWFI/maxresdefault.jpg)](https://www.youtube.com/watch?v=eIKizxVvWFI)
 
-*Click to watch Demo 1 — clock running on hardware, including rollover and live time-set.*
+*Click to watch Demo 1 - clock running on hardware, including rollover.*
 
 [![FPGA Digital Clock Demo 2](https://img.youtube.com/vi/5ehS_Berhs4/maxresdefault.jpg)](https://www.youtube.com/watch?v=5ehS_Berhs4)
 
-*Click to watch Demo 2.*
+*Click to watch Demo 2 - clock running on hardware, including live time-set*
 
 ---
 
