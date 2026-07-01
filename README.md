@@ -1,4 +1,4 @@
-# FPGA Digital Clock — DE10-Standard (VHDL)
+# FPGA Digital Clock - DE10-Standard (VHDL)
 
 A fully functional 24-hour digital clock implemented in VHDL on the **DE10-Standard board**
 (Cyclone V FPGA), driven by the board's 50 MHz system clock. Displays hours, minutes,
@@ -25,9 +25,9 @@ reset and real-time time-setting via switches.
 
 - 24-hour clock display: `HH:MM:SS` across HEX5–HEX0
 - Driven by 50 MHz clock with a 50,000,000-cycle counter generating a precise 1-second tick
-- **KEY(0)** — asynchronous reset to `00:00:00`
-- **KEY(2)** — asynchronously set hours from switches SW(7:0), seconds reset to 00
-- **KEY(3)** — asynchronously set minutes from switches SW(7:0), seconds reset to 00
+- **KEY(0)** - asynchronous reset to `00:00:00`
+- **KEY(2)** - asynchronously set hours from switches SW(7:0), seconds reset to 00
+- **KEY(3)** - asynchronously set minutes from switches SW(7:0), seconds reset to 00
 - Switch values SW(7:4) = tens digit, SW(3:0) = ones digit for intuitive time entry
 - Correct rollover: seconds → minutes → hours → midnight wrap (86399 → 0)
 
@@ -38,7 +38,7 @@ reset and real-time time-setting via switches.
 ### Time representation
 
 Rather than chaining six separate counters, the design uses a single **`current_second`
-integer** (range 0 to 86400 — total seconds in a day). Hours, minutes, and seconds are
+integer** (range 0 to 86400 - total seconds in a day). Hours, minutes, and seconds are
 derived combinatorially:
 
 ```
@@ -47,7 +47,7 @@ min  = (current_second mod 3600) / 60
 sec  = (current_second mod 3600) mod 60
 ```
 
-This eliminates cascaded carry logic between digit counters and makes rollover trivial —
+This eliminates cascaded carry logic between digit counters and makes rollover trivial -
 when `current_second` reaches 86399 it resets to 0 (midnight wrap).
 
 ### 1-second tick generation
@@ -58,7 +58,7 @@ A `second` counter increments on every rising clock edge. When it reaches 50,000
 ### Asynchronous key handling
 
 All three keys are in the process sensitivity list alongside `CLOCK_50`, making them
-fully asynchronous — they take effect immediately regardless of clock state.
+fully asynchronous - they take effect immediately regardless of clock state.
 
 ### Time-setting logic
 
@@ -66,14 +66,14 @@ fully asynchronous — they take effect immediately regardless of clock state.
 ```
 current_second = (SW_tens * 10 + SW_ones) * 3600
 ```
-Validated — only accepted if value < 24. Seconds reset to 00 implicitly.
+Validated - only accepted if value < 24. Seconds reset to 00 implicitly.
 
 **Setting minutes (KEY(3) pressed):**
 ```
 current_second = (current_second / 3600) * 3600 + (SW_tens * 10 + SW_ones) * 60
 ```
 Preserves the current hour, replaces minutes, resets seconds to 00.
-Validated — only accepted if value < 60.
+Validated - only accepted if value < 60.
 
 ---
 
@@ -102,8 +102,8 @@ KEY(3) ──► async set min→ current_second = (hour * 3600) + SW_value * 60
 
 | File | Entity | Description |
 |---|---|---|
-| `Lab5.vhd` | `Lab5` | Top-level — clock counter, key handling, time extraction, component wiring |
-| `Hex.vhd` | `Hex` | BCD-to-7-segment decoder — takes integer 0–59, drives two HEX displays as a 14-bit output vector |
+| `Lab5.vhd` | `Lab5` | Top-level - clock counter, key handling, time extraction, component wiring |
+| `Hex.vhd` | `Hex` | BCD-to-7-segment decoder - takes integer 0–59, drives two HEX displays as a 14-bit output vector |
 
 ---
 
